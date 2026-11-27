@@ -1,0 +1,7 @@
+[project]
+name = "mojo-playground"
+version = "0.1.0"
+description = "A personal playground for learning and testing the Mojo programming language"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = ["mojo==1.2.0"]
