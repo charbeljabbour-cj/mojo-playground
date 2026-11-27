@@ -1,0 +1,20 @@
+[package]
+name = "rust-chat-comparison"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "rust-chat"
+path = "src/main.rs"
+
+[[bin]]
+name = "http-load"
+path = "src/load.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
+codegen-units = 16
+lto = false
+incremental = false

@@ -1,0 +1,132 @@
+diff --git a/dodo/dns/resolver.mojo b/dodo/dns/resolver.mojo
+index 8c55daa..f5ae76b 100644
+--- a/dodo/dns/resolver.mojo
++++ b/dodo/dns/resolver.mojo
+@@ -140,11 +140,11 @@ def resolve(host: String) raises -> List[IpAddr]:
+     var results = List[IpAddr]()
+ 
+     var cur = head
+-    var guard = 0
++    var visited_nodes = 0
+     while cur != 0:
+-        if guard >= 64:
++        if visited_nodes >= 64:
+             break
+-        guard += 1
++        visited_nodes += 1
+ 
+         var node = Pointer[UInt8, MutUntrackedOrigin](unsafe_from_address=cur)
+         var family = Int(
+diff --git a/dodo/errors.mojo b/dodo/errors.mojo
+index da49cd6..3bbb49d 100644
+--- a/dodo/errors.mojo
++++ b/dodo/errors.mojo
+@@ -80,6 +80,7 @@ Both types are ``Copyable`` (which implies ``Movable``) and
+ """
+ 
+ from std.collections import Optional
++from std.sys import stderr
+ from std.format import Writable, Writer
+ from std.io.file_descriptor import RawFileDescriptor
+ 
+@@ -211,14 +212,14 @@ def parse_status_error(error_str: String) -> Optional[MappedHandlerError]:
+     if not error_str.startswith(HTTP_STATUS_ERROR_PREFIX):
+         return Optional[MappedHandlerError]()
+     var lp = HTTP_STATUS_ERROR_PREFIX.byte_length() - 1  # index of the '('
+-    var rp = error_str.find(")", lp)
++    var rp = error_str.find(")", lp).or_else(-1)
+     if rp <= lp + 1:
+         return Optional[MappedHandlerError]()
+     try:
+         var status = Int(String(error_str[byte = lp + 1 : rp]))
+         if status < 100 or status > 599:
+             return Optional[MappedHandlerError]()
+-        var marker = error_str.find("): ", lp)
++        var marker = error_str.find("): ", lp).or_else(-1)
+         var message = status_reason(status)
+         if marker != -1:
+             message = String(error_str[byte = marker + 3 :])
+@@ -298,7 +299,7 @@ def log_error_response(kind: String, request_id: String, message: String):
+     request id that ties it to a request.
+     """
+     print(
+-        format_error_log(kind, request_id, message), file=RawFileDescriptor(2)
++        format_error_log(kind, request_id, message), file=stderr
+     )
+ 
+ 
+diff --git a/dodo/http/_client/exchange.mojo b/dodo/http/_client/exchange.mojo
+index f448fb7..496a94d 100644
+--- a/dodo/http/_client/exchange.mojo
++++ b/dodo/http/_client/exchange.mojo
+@@ -278,7 +278,7 @@ def unzip_body(var resp: Response, max_bytes: Int) -> Response:
+     var name = String(enc.strip()).lower()
+     if name == "identity" or name == "":
+         return resp^
+-    if name.find(",") >= 0:
++    if name.find(",").or_else(-1) >= 0:
+         return resp^
+     try:
+         var decoded = decode_content(Span[UInt8, _](resp.body), name, max_bytes)
+diff --git a/dodo/http/_client/parse.mojo b/dodo/http/_client/parse.mojo
+index f1b8410..29794fd 100644
+--- a/dodo/http/_client/parse.mojo
++++ b/dodo/http/_client/parse.mojo
+@@ -133,7 +133,7 @@ def _parse_response_head(head: List[UInt8]) raises -> _ResponseHead:
+         # RFC 9112 sec 5.2: obs-fold is not a field line.
+         if raw[0] == 32 or raw[0] == 9:
+             raise NetworkError("HTTP response: obs-fold line rejected")
+-        var colon = ln.find(":")
++        var colon = ln.find(":").or_else(-1)
+         if colon <= 0:
+             raise NetworkError("HTTP response: malformed header line")
+         # RFC 9112 sec 5.1: no whitespace between name and colon.
+@@ -779,7 +779,7 @@ comptime _MAX_RESPONSE_HEAD_BYTES: Int = 64 * 1024
+ 
+ def _wire_method(wire: String) -> String:
+     """The method token of a serialised request line."""
+-    var sp = wire.find(" ")
++    var sp = wire.find(" ").or_else(-1)
+     if sp <= 0:
+         return "GET"
+     return String(String(unsafe_from_utf8=wire.as_bytes()[:sp]))
+diff --git a/dodo/http2/hpack.mojo b/dodo/http2/hpack.mojo
+index 29a5a8a..37501c4 100644
+--- a/dodo/http2/hpack.mojo
++++ b/dodo/http2/hpack.mojo
+@@ -509,7 +509,7 @@ struct HpackEncoder(Copyable, Defaultable):
+         var n = s.byte_length()
+         var src = s.unsafe_ptr()
+         if self.allow_huffman and n > 0:
+-            var src_span = Span[UInt8, origin_of(s)](unsafe_ptr=src, length=n)
++            var src_span = s.as_bytes()
+             var hlen = huffman_encoded_length(src_span)
+             if hlen < n:
+                 encode_integer(out_buf, hlen, 7, UInt8(0x80))  # H=1
+diff --git a/dodo/json/writer.mojo b/dodo/json/writer.mojo
+index acd6f74..78df790 100644
+--- a/dodo/json/writer.mojo
++++ b/dodo/json/writer.mojo
+@@ -721,7 +721,8 @@ struct JsonWriter(Movable):
+             return
+         # Read the indent through a raw pointer: a `Span` borrowed from
+         # `self.indent` would alias the `mut self` the writes need.
+-        var src = self.indent.unsafe_ptr()
++        var indent = self.indent.copy()
++        var src = indent.unsafe_ptr()
+         self.ensure(1 + self.depth * unit)
+         self._put(UInt8(0x0A))
+         var dest = self.buf.unsafe_ptr()
+diff --git a/dodo/runtime/_asyncrt.mojo b/dodo/runtime/_asyncrt.mojo
+index e2ace31..6346ff1 100644
+--- a/dodo/runtime/_asyncrt.mojo
++++ b/dodo/runtime/_asyncrt.mojo
+@@ -330,7 +330,7 @@ def _process_thread_count(pid: Int32) -> Int:
+             var stat: String
+             with open("/proc/self/stat", "r") as f:
+                 stat = f.read()
+-            var close = stat.rfind(")")
++            var close = stat.rfind(")").or_else(-1)
+             if close < 0:
+                 return -1
+             # After ")": field 3 (state) is index 0, so field 20 is 17.

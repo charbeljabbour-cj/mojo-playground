@@ -1,0 +1,618 @@
+{
+  "timestamp_utc": "2026-11-27T11:27:08.094059+00:00",
+  "platform": "Linux-6.12.0-264.20.1.el10_3.x86_64-x86_64-with-glibc2.39",
+  "cpu_count": 16,
+  "compiler": "Mojo 1.3.0.dev2026112705 (03c5ad77)",
+  "method": "Compiled -O3 binaries; one worker; loopback; fresh TCP connection per request; 30 tickets; 10 warmups; rotated trial order; Python stdlib load client; shared server",
+  "adapters": {
+    "custom": {
+      "checks_passed": 33,
+      "checks": [
+        "empty storage",
+        "HTML form",
+        "CSS served",
+        "create and redirect",
+        "UTF-8 and form round trip",
+        "escaped ticket rendering",
+        "search",
+        "empty filter",
+        "update ticket",
+        "saved status priority assignee",
+        "reply",
+        "reply persisted",
+        "reject invalid status",
+        "invalid update leaves ticket intact",
+        "reject blank ticket",
+        "reject malformed encoding",
+        "reject duplicate field",
+        "reject oversized body",
+        "reject JSON form mutation",
+        "reject foreign origin",
+        "reject foreign host",
+        "unknown ticket",
+        "unknown route",
+        "unsupported method",
+        "resolve and clear assignee",
+        "resolved filter",
+        "concurrent writes",
+        "no lost writes or duplicate IDs",
+        "restart persistence",
+        "storage failure returns 500",
+        "storage failure preserves original data",
+        "ambiguous HTTP framing rejected",
+        "fragmented request"
+      ],
+      "payload_sha256": {
+        "/": "c1b5b7549f2e33ce81665c95454675256e44c854a33326c189b01ead47df444d",
+        "/api/tickets": "2c7ff26529800adadbfe66bfb0616009199d337d3e25e36063ada2e41a60968b",
+        "/tickets/1": "1d8b37241fb57adbc5108a2c8ce2fd891ce00bebe4e96a7fa999b2d0e0f9eb27",
+        "/style.css": "e5dda7db275489572bb208d9a482a71110469f9121ad99d1b677c20da85bc0bc"
+      },
+      "benchmarks": {
+        "health_c1": {
+          "median_requests_per_second": 2837.933469305185,
+          "median_p50_ms": 0.31884149939287454,
+          "median_p95_ms": 0.3929510130546987,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.3523690779984463,
+              "requests_per_second": 2837.933469305185,
+              "p50_ms": 0.31884149939287454,
+              "p95_ms": 0.40787001489661634
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.3563383370055817,
+              "requests_per_second": 2806.32167844555,
+              "p50_ms": 0.3242920065531507,
+              "p95_ms": 0.3890939988195896
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.3403731269936543,
+              "requests_per_second": 2937.952266774114,
+              "p50_ms": 0.3137820021947846,
+              "p95_ms": 0.3929510130546987
+            }
+          ]
+        },
+        "health_c8": {
+          "median_requests_per_second": 3223.698870270785,
+          "median_p50_ms": 2.337514000828378,
+          "median_p95_ms": 3.7138659972697496,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.3238656699832063,
+              "requests_per_second": 3087.6999098170977,
+              "p50_ms": 2.3769839899614453,
+              "p95_ms": 3.9584529877174646
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.3102026709821075,
+              "requests_per_second": 3223.698870270785,
+              "p50_ms": 2.337514000828378,
+              "p95_ms": 3.5770579997915775
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.3090851629967801,
+              "requests_per_second": 3235.3542638681024,
+              "p50_ms": 2.3110604961402714,
+              "p95_ms": 3.7138659972697496
+            }
+          ]
+        },
+        "dashboard_c1": {
+          "median_requests_per_second": 1448.4496935143065,
+          "median_p50_ms": 0.6551959959324449,
+          "median_p95_ms": 0.7375520071946084,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.6903933249996044,
+              "requests_per_second": 1448.4496935143065,
+              "p50_ms": 0.65448900568299,
+              "p95_ms": 0.7375520071946084
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.6845182859979104,
+              "requests_per_second": 1460.881353289447,
+              "p50_ms": 0.6551959959324449,
+              "p95_ms": 0.727092003216967
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.7187663079821505,
+              "requests_per_second": 1391.272780728105,
+              "p50_ms": 0.6843409937573597,
+              "p95_ms": 0.7959310023579746
+            }
+          ]
+        },
+        "dashboard_c8": {
+          "median_requests_per_second": 2121.979815563432,
+          "median_p50_ms": 3.6568990035448223,
+          "median_p95_ms": 3.8676150143146515,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.43933783599641174,
+              "requests_per_second": 2276.1526963231263,
+              "p50_ms": 3.373713494511321,
+              "p95_ms": 3.851852990919724
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.49803401000099257,
+              "requests_per_second": 2007.8950029898701,
+              "p50_ms": 3.6568990035448223,
+              "p95_ms": 5.279248987790197
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.4712580170016736,
+              "requests_per_second": 2121.979815563432,
+              "p50_ms": 3.692440004670061,
+              "p95_ms": 3.8676150143146515
+            }
+          ]
+        }
+      },
+      "protocol_probes": {
+        "keep_alive": false,
+        "responds_with_idle_client_within_300ms": false
+      },
+      "rss_kib_after_benchmark": 20984
+    },
+    "flare": {
+      "checks_passed": 33,
+      "checks": [
+        "empty storage",
+        "HTML form",
+        "CSS served",
+        "create and redirect",
+        "UTF-8 and form round trip",
+        "escaped ticket rendering",
+        "search",
+        "empty filter",
+        "update ticket",
+        "saved status priority assignee",
+        "reply",
+        "reply persisted",
+        "reject invalid status",
+        "invalid update leaves ticket intact",
+        "reject blank ticket",
+        "reject malformed encoding",
+        "reject duplicate field",
+        "reject oversized body",
+        "reject JSON form mutation",
+        "reject foreign origin",
+        "reject foreign host",
+        "unknown ticket",
+        "unknown route",
+        "unsupported method",
+        "resolve and clear assignee",
+        "resolved filter",
+        "concurrent writes",
+        "no lost writes or duplicate IDs",
+        "restart persistence",
+        "storage failure returns 500",
+        "storage failure preserves original data",
+        "ambiguous HTTP framing rejected",
+        "fragmented request"
+      ],
+      "payload_sha256": {
+        "/": "c1b5b7549f2e33ce81665c95454675256e44c854a33326c189b01ead47df444d",
+        "/api/tickets": "2c7ff26529800adadbfe66bfb0616009199d337d3e25e36063ada2e41a60968b",
+        "/tickets/1": "1d8b37241fb57adbc5108a2c8ce2fd891ce00bebe4e96a7fa999b2d0e0f9eb27",
+        "/style.css": "e5dda7db275489572bb208d9a482a71110469f9121ad99d1b677c20da85bc0bc"
+      },
+      "benchmarks": {
+        "health_c1": {
+          "median_requests_per_second": 2496.660491924843,
+          "median_p50_ms": 0.3720064996741712,
+          "median_p95_ms": 0.4187800223007798,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.4005350359948352,
+              "requests_per_second": 2496.660491924843,
+              "p50_ms": 0.3720064996741712,
+              "p95_ms": 0.4187800223007798
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.4190097989921924,
+              "requests_per_second": 2386.5790308608834,
+              "p50_ms": 0.39127848867792636,
+              "p95_ms": 0.4650670161936432
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.39137861601193435,
+              "requests_per_second": 2555.070612160136,
+              "p50_ms": 0.3665710100904107,
+              "p95_ms": 0.41531299939379096
+            }
+          ]
+        },
+        "health_c8": {
+          "median_requests_per_second": 3194.3753133168802,
+          "median_p50_ms": 2.2687260061502457,
+          "median_p95_ms": 3.804086009040475,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.31305025299661793,
+              "requests_per_second": 3194.3753133168802,
+              "p50_ms": 2.338149002753198,
+              "p95_ms": 3.804086009040475
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.31921367600443773,
+              "requests_per_second": 3132.6978609340595,
+              "p50_ms": 2.2687260061502457,
+              "p95_ms": 4.356227000243962
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.3044940419786144,
+              "requests_per_second": 3284.136508885232,
+              "p50_ms": 2.2488365066237748,
+              "p95_ms": 3.77633300377056
+            }
+          ]
+        },
+        "dashboard_c1": {
+          "median_requests_per_second": 1313.1140470355426,
+          "median_p50_ms": 0.7296914991457015,
+          "median_p95_ms": 0.7951900188345462,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.7615484749840107,
+              "requests_per_second": 1313.1140470355426,
+              "p50_ms": 0.7296914991457015,
+              "p95_ms": 0.7951900188345462
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.782855113997357,
+              "requests_per_second": 1277.3755732320299,
+              "p50_ms": 0.7660005212528631,
+              "p95_ms": 0.8364680106751621
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.7304471289971843,
+              "requests_per_second": 1369.0244787091972,
+              "p50_ms": 0.699500014889054,
+              "p95_ms": 0.7648429891560227
+            }
+          ]
+        },
+        "dashboard_c8": {
+          "median_requests_per_second": 2054.641603176193,
+          "median_p50_ms": 3.781859006267041,
+          "median_p95_ms": 4.177405993686989,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.49239308101823553,
+              "requests_per_second": 2030.8977492780114,
+              "p50_ms": 3.8291540113277733,
+              "p95_ms": 4.278931999579072
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.4486181030224543,
+              "requests_per_second": 2229.0674256405296,
+              "p50_ms": 3.438339495914988,
+              "p95_ms": 4.139700002269819
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.48670288699213415,
+              "requests_per_second": 2054.641603176193,
+              "p50_ms": 3.781859006267041,
+              "p95_ms": 4.177405993686989
+            }
+          ]
+        }
+      },
+      "protocol_probes": {
+        "keep_alive": true,
+        "responds_with_idle_client_within_300ms": true
+      },
+      "rss_kib_after_benchmark": 23156
+    },
+    "dodo": {
+      "checks_passed": 33,
+      "checks": [
+        "empty storage",
+        "HTML form",
+        "CSS served",
+        "create and redirect",
+        "UTF-8 and form round trip",
+        "escaped ticket rendering",
+        "search",
+        "empty filter",
+        "update ticket",
+        "saved status priority assignee",
+        "reply",
+        "reply persisted",
+        "reject invalid status",
+        "invalid update leaves ticket intact",
+        "reject blank ticket",
+        "reject malformed encoding",
+        "reject duplicate field",
+        "reject oversized body",
+        "reject JSON form mutation",
+        "reject foreign origin",
+        "reject foreign host",
+        "unknown ticket",
+        "unknown route",
+        "unsupported method",
+        "resolve and clear assignee",
+        "resolved filter",
+        "concurrent writes",
+        "no lost writes or duplicate IDs",
+        "restart persistence",
+        "storage failure returns 500",
+        "storage failure preserves original data",
+        "ambiguous HTTP framing rejected",
+        "fragmented request"
+      ],
+      "payload_sha256": {
+        "/": "c1b5b7549f2e33ce81665c95454675256e44c854a33326c189b01ead47df444d",
+        "/api/tickets": "2c7ff26529800adadbfe66bfb0616009199d337d3e25e36063ada2e41a60968b",
+        "/tickets/1": "1d8b37241fb57adbc5108a2c8ce2fd891ce00bebe4e96a7fa999b2d0e0f9eb27",
+        "/style.css": "e5dda7db275489572bb208d9a482a71110469f9121ad99d1b677c20da85bc0bc"
+      },
+      "benchmarks": {
+        "health_c1": {
+          "median_requests_per_second": 2601.4909992255966,
+          "median_p50_ms": 0.35059200308751315,
+          "median_p95_ms": 0.4417399759404361,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.384394949011039,
+              "requests_per_second": 2601.4909992255966,
+              "p50_ms": 0.35059200308751315,
+              "p95_ms": 0.4648769972845912
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.41698205698048696,
+              "requests_per_second": 2398.184725840124,
+              "p50_ms": 0.38409000262618065,
+              "p95_ms": 0.4417399759404361
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.3818664560094476,
+              "requests_per_second": 2618.716528417095,
+              "p50_ms": 0.34799150307662785,
+              "p95_ms": 0.4081469960510731
+            }
+          ]
+        },
+        "health_c8": {
+          "median_requests_per_second": 3257.126697982546,
+          "median_p50_ms": 2.3017280036583543,
+          "median_p95_ms": 3.8560130051337183,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.30701906702597626,
+              "requests_per_second": 3257.126697982546,
+              "p50_ms": 2.3017280036583543,
+              "p95_ms": 3.821859019808471
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.3040518299967516,
+              "requests_per_second": 3288.9129462259234,
+              "p50_ms": 2.261357003590092,
+              "p95_ms": 3.8560130051337183
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.31226753297960386,
+              "requests_per_second": 3202.3822344198566,
+              "p50_ms": 2.320147483260371,
+              "p95_ms": 3.96609801100567
+            }
+          ]
+        },
+        "dashboard_c1": {
+          "median_requests_per_second": 1335.0949715604222,
+          "median_p50_ms": 0.728810002328828,
+          "median_p95_ms": 0.7716550026088953,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.7457671190204564,
+              "requests_per_second": 1340.90116672544,
+              "p50_ms": 0.7198979874374345,
+              "p95_ms": 0.7716550026088953
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.749010386003647,
+              "requests_per_second": 1335.0949715604222,
+              "p50_ms": 0.728810002328828,
+              "p95_ms": 0.7689509948249906
+            },
+            {
+              "requests": 1000,
+              "concurrency": 1,
+              "seconds": 0.781022892013425,
+              "requests_per_second": 1280.3722019236423,
+              "p50_ms": 0.7472749857697636,
+              "p95_ms": 0.8524180157110095
+            }
+          ]
+        },
+        "dashboard_c8": {
+          "median_requests_per_second": 1992.1286335221896,
+          "median_p50_ms": 3.873038003803231,
+          "median_p95_ms": 4.225451004458591,
+          "trials": [
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.4405194749997463,
+              "requests_per_second": 2270.0471982551417,
+              "p50_ms": 3.423858492169529,
+              "p95_ms": 3.7104299990460277
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.5019756170222536,
+              "requests_per_second": 1992.1286335221896,
+              "p50_ms": 3.873038003803231,
+              "p95_ms": 4.966178006725386
+            },
+            {
+              "requests": 1000,
+              "concurrency": 8,
+              "seconds": 0.5123100189957768,
+              "requests_per_second": 1951.9430870397316,
+              "p50_ms": 4.014615507912822,
+              "p95_ms": 4.225451004458591
+            }
+          ]
+        }
+      },
+      "protocol_probes": {
+        "keep_alive": true,
+        "responds_with_idle_client_within_300ms": true
+      },
+      "rss_kib_after_benchmark": 23572
+    }
+  },
+  "builds": {
+    "custom": {
+      "fingerprint": "6d576d7f8af49778c3ac8c2c0425aceeed62fae3a2ff915a5387635e7bc43a01",
+      "compiler": "Mojo 1.3.0.dev2026112705 (03c5ad77)",
+      "seconds": 4.826174766989425,
+      "bytes": 275080,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "mojo",
+        "build",
+        "-O3",
+        "-I",
+        ".",
+        "examples/helpdesk_custom.mojo",
+        "-o",
+        "build/helpdesk-custom"
+      ],
+      "warning_count": 0
+    },
+    "flare": {
+      "fingerprint": "3af638b7bd68c04200e17ea86a8922360e6563a2906507ab69c597c30f191126",
+      "compiler": "Mojo 1.3.0.dev2026112705 (03c5ad77)",
+      "seconds": 19.33077774301637,
+      "bytes": 1301616,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "mojo",
+        "build",
+        "-O3",
+        "-I",
+        ".",
+        "-I",
+        ".deps/flare",
+        "-I",
+        ".deps/json",
+        "examples/helpdesk_flare.mojo",
+        "-o",
+        "build/helpdesk-flare"
+      ],
+      "warning_count": 43
+    },
+    "dodo": {
+      "fingerprint": "4fb55acd8585bbdcfd3ac9030de7a27468e2e5bf99dc5c7c22efa9eccdc8aee0",
+      "compiler": "Mojo 1.3.0.dev2026112705 (03c5ad77)",
+      "seconds": 8.81387318400084,
+      "bytes": 2028904,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "mojo",
+        "build",
+        "-O3",
+        "-I",
+        ".",
+        "-I",
+        ".deps/dodo",
+        "examples/helpdesk_dodo.mojo",
+        "-o",
+        "build/helpdesk-dodo"
+      ],
+      "warning_count": 73
+    }
+  },
+  "frameworks": {
+    "flare": {
+      "url": "https://github.com/ehsanmok/flare.git",
+      "revision": "071c77328007170c9c6a5acfc69a28080d3c8d56",
+      "patch": "patches/flare-nightly.patch"
+    },
+    "dodo": {
+      "url": "https://github.com/dodo-mojo/dodo.git",
+      "revision": "b4a411e08663ff773b41dd3073f3a9df06f65139",
+      "patch": "patches/dodo-nightly.patch"
+    },
+    "json": {
+      "url": "https://github.com/ehsanmok/json.git",
+      "revision": "c6016ca12ccccf3a06ab93a4eecacf884a2de864"
+    }
+  }
+}

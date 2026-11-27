@@ -3,6 +3,10 @@
 __pycache__/
 *.pyc
 build/
+.deps/
+data/
 .env
 .env.*
 .DS_Store
+
+benchmarks/rust-chat/target/

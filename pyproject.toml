@@ -4,4 +4,30 @@ version = "0.1.0"
 description = "A personal playground for learning and testing the Mojo programming language"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
-dependencies = ["mojo==1.2.0"]
+dependencies = ["mojo"]
+
+[tool.uv]
+prerelease = "allow"
+
+[[tool.uv.index]]
+name = "modular-nightly"
+url = "https://whl.modular.com/nightly/simple/"
+
+[tool.uv.sources]
+mojo = { index = "modular-nightly" }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=0.0.112",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.12"

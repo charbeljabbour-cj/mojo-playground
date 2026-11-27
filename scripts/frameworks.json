@@ -1,0 +1,16 @@
+{
+  "flare": {
+    "url": "https://github.com/ehsanmok/flare.git",
+    "revision": "071c77328007170c9c6a5acfc69a28080d3c8d56",
+    "patch": "patches/flare-nightly.patch"
+  },
+  "dodo": {
+    "url": "https://github.com/dodo-mojo/dodo.git",
+    "revision": "b4a411e08663ff773b41dd3073f3a9df06f65139",
+    "patch": "patches/dodo-nightly.patch"
+  },
+  "json": {
+    "url": "https://github.com/ehsanmok/json.git",
+    "revision": "c6016ca12ccccf3a06ab93a4eecacf884a2de864"
+  }
+}

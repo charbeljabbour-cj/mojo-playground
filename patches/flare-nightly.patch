@@ -1,0 +1,51 @@
+diff --git a/flare/errors.mojo b/flare/errors.mojo
+index a03bae0..45123b6 100644
+--- a/flare/errors.mojo
++++ b/flare/errors.mojo
+@@ -81,6 +81,7 @@ Both types are ``Copyable`` (which implies ``Movable``) and
+ """
+ 
+ from std.collections import Optional
++from std.sys import stderr
+ from std.format import Writable, Writer
+ from std.io.file_descriptor import RawFileDescriptor
+ 
+@@ -258,14 +259,14 @@ def parse_status_error(error_str: String) -> Optional[MappedHandlerError]:
+     if not error_str.startswith(HTTP_STATUS_ERROR_PREFIX):
+         return Optional[MappedHandlerError]()
+     var lp = HTTP_STATUS_ERROR_PREFIX.byte_length() - 1  # index of the '('
+-    var rp = error_str.find(")", lp)
++    var rp = error_str.find(")", lp).or_else(-1)
+     if rp <= lp + 1:
+         return Optional[MappedHandlerError]()
+     try:
+         var status = Int(String(error_str[byte = lp + 1 : rp]))
+         if status < 100 or status > 599:
+             return Optional[MappedHandlerError]()
+-        var marker = error_str.find("): ", lp)
++        var marker = error_str.find("): ", lp).or_else(-1)
+         var message = http_reason_phrase(status)
+         if marker != -1:
+             message = String(error_str[byte = marker + 3 :])
+@@ -345,7 +346,7 @@ def log_error_response(kind: String, request_id: String, message: String):
+     request id that ties it to a request.
+     """
+     print(
+-        format_error_log(kind, request_id, message), file=RawFileDescriptor(2)
++        format_error_log(kind, request_id, message), file=stderr
+     )
+ 
+ 
+diff --git a/flare/http2/hpack.mojo b/flare/http2/hpack.mojo
+index ef18aff..c5b116d 100644
+--- a/flare/http2/hpack.mojo
++++ b/flare/http2/hpack.mojo
+@@ -510,7 +510,7 @@ struct HpackEncoder(Copyable, Defaultable):
+         var n = s.byte_length()
+         var src = s.unsafe_ptr()
+         if self.allow_huffman and n > 0:
+-            var src_span = Span[UInt8, origin_of(s)](unsafe_ptr=src, length=n)
++            var src_span = s.as_bytes()
+             var hlen = huffman_encoded_length(src_span)
+             if hlen < n:
+                 encode_integer(out_buf, hlen, 7, UInt8(0x80))  # H=1
